@@ -125,9 +125,20 @@ export default function Footer() {
         </div>
 
         {/* Copyright */}
-        <div className="pt-6 border-t border-gold/10 text-center">
-          <p className="text-sm text-gray-500">
+        <div className="pt-6 border-t border-gold/10 flex flex-col sm:flex-row justify-between items-center gap-4">
+          <p className="text-sm text-gray-500 text-center sm:text-left">
             &copy; {new Date().getFullYear()} {COMPANY.name}. All rights reserved. | {COMPANY.location}
+          </p>
+          <p className="text-sm text-gray-500 text-center sm:text-right">
+            Developed by{' '}
+            <a
+              href="https://www.parshwebcraft.in/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-gold/80 hover:text-gold hover:underline transition-all font-medium"
+            >
+              ParshWebCraft
+            </a>
           </p>
         </div>
       </div>
