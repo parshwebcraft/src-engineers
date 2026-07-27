@@ -140,7 +140,7 @@ export default function ContactPage() {
               {/* Map */}
               <div className="mt-6 rounded-2xl overflow-hidden border border-gold/20">
                 <iframe
-                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3780.5!2d73.8567!3d18.5204!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTjCsDMxJzEzLjQiTiA3M8KwNTEnMjQuMSJF!5e0!3m2!1sen!2sin!4v1700000000000"
+                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3781.2023704198696!2d73.82041869999999!3d18.609965300000002!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc2b90017bb416f%3A0xc3835892e2b71148!2sSRS%20ENGINEERS%20Office!5e0!3m2!1sen!2sin!4v1785160250851!5m2!1sen!2sin"
                   width="100%"
                   height="250"
                   style={{ border: 0, filter: 'grayscale(0.6) invert(0.9)' }}

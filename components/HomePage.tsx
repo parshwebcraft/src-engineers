@@ -11,7 +11,6 @@ import {
 } from 'lucide-react';
 import { SERVICES, WHY_CHOOSE_US, STATS, INDUSTRIES, COMPANY } from '@/lib/data';
 import Counter from '@/components/Counter';
-import ClientCarousel from '@/components/ClientCarousel';
 import { useQuote } from '@/components/Shell';
 
 const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
@@ -305,17 +304,6 @@ export default function HomePage() {
       </section>
 
 
-      {/* ========== CLIENTS ========== */}
-      <section className="py-20 bg-[#0B0B0B] border-t border-gold/10">
-        <div className="max-w-[1400px] mx-auto px-4 sm:px-8">
-          <div className="text-center mb-12">
-            <p className="text-gold text-xs font-bold tracking-[0.25em] uppercase mb-3">Our Clients</p>
-            <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">Trusted by Leading Organizations</h2>
-            <div className="gold-divider mx-auto" />
-          </div>
-          <ClientCarousel />
-        </div>
-      </section>
 
       {/* ========== CTA ========== */}
       <section className="py-20 bg-[#111111] border-t border-gold/10">

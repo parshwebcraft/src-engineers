@@ -1,7 +1,7 @@
 'use client';
 
 import { useQuote } from '@/components/Shell';
-import { COMPANY, TIMELINE, CORE_VALUES } from '@/lib/data';
+import { COMPANY, CORE_VALUES } from '@/lib/data';
 import {
   Target, Eye, Award, Users, Lightbulb, ShieldCheck, HardHat, Clock,
   MapPin, CheckCircle, Zap, Download,
@@ -53,7 +53,7 @@ export default function AboutPage() {
               </p>
               <p className="text-gray-400 leading-relaxed mb-6">
                 With a team of highly skilled engineers and technicians, we have successfully completed
-                over 250 projects across 15 states in India. Our commitment to quality, safety, and
+                over 50+ major projects across 5 states in India. Our commitment to quality, safety, and
                 on-time delivery has earned us the trust of leading government and private organizations.
               </p>
               <div className="flex flex-wrap gap-3 mb-8">
@@ -108,10 +108,10 @@ export default function AboutPage() {
               commitment to quality and safety.
             </p>
             <p>
-              Over the years, we have grown from a local Pune-based contractor to a Pan India operation,
-              serving clients across 15 states. Our journey has been marked by significant milestones —
+              Over the years, we have grown from a local Pune-based contractor to a regional operation,
+              serving clients across 5 states. Our journey has been marked by significant milestones —
               obtaining CPWD Class I license, achieving ISO 9001 certification, setting up our own panel
-              manufacturing unit, and crossing the 250-project milestone.
+              manufacturing unit, and crossing the 50+ major projects milestone.
             </p>
             <p>
               Today, SRS Engineers stands as a trusted partner for government departments, industrial
@@ -186,12 +186,12 @@ export default function AboutPage() {
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
             {[
-              'Government-approved electrical contractor with Class I licenses',
+              'Government-approved electrical contractor',
               '18+ years of experience in electrical contracting',
-              '250+ projects completed across 15 states',
+              '50+ major projects completed across 5 states',
               'In-house panel manufacturing facility',
               'ISO 9001:2015 certified quality management',
-              'Dedicated team of 50+ engineers and technicians',
+              'Dedicated team of 20+ engineers and technicians',
               '24/7 support and rapid emergency response',
               'Zero-compromise safety culture on all sites',
             ].map((point, i) => (
@@ -204,42 +204,6 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Timeline */}
-      <section className="py-20 bg-[#111111]">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <p className="text-gold text-sm font-semibold tracking-[0.2em] uppercase mb-3">Our Journey</p>
-            <h2 className="text-3xl sm:text-5xl font-bold text-white">Timeline of Growth</h2>
-            <div className="gold-divider mx-auto mt-4" />
-          </div>
-          <div className="relative">
-            {/* Vertical line */}
-            <div className="absolute left-4 sm:left-1/2 top-0 bottom-0 w-[2px] bg-gradient-to-b from-gold via-gold/50 to-transparent -translate-x-1/2" />
-            <div className="space-y-12">
-              {TIMELINE.map((item, i) => (
-                <div
-                  key={i}
-                  className={`relative flex items-center gap-6 ${
-                    i % 2 === 0 ? 'sm:flex-row' : 'sm:flex-row-reverse'
-                  }`}
-                >
-                  {/* Dot */}
-                  <div className="absolute left-4 sm:left-1/2 w-4 h-4 rounded-full gold-gradient -translate-x-1/2 border-4 border-[#111111] z-10" />
-                  {/* Content */}
-                  <div className={`sm:w-1/2 pl-12 sm:pl-0 ${i % 2 === 0 ? 'sm:pr-12 sm:text-right' : 'sm:pl-12'}`}>
-                    <div className="glass-card card-hover rounded-2xl p-6">
-                      <div className="text-gold font-bold text-xl mb-2">{item.year}</div>
-                      <h3 className="text-white font-semibold mb-2">{item.title}</h3>
-                      <p className="text-sm text-gray-400 leading-relaxed">{item.description}</p>
-                    </div>
-                  </div>
-                  <div className="hidden sm:block sm:w-1/2" />
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
 
       {/* CTA */}
       <section className="py-20 bg-[#0B0B0B]">
