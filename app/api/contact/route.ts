@@ -33,9 +33,11 @@ export async function POST(req: NextRequest) {
     }
 
     // 2. Send email notification
-    sendContactEmail({ name, email, phone, subject: subject || '', message }).catch((e) =>
-      console.error('[CONTACT] Email error:', e)
-    );
+    try {
+      await sendContactEmail({ name, email, phone, subject: subject || '', message });
+    } catch (e) {
+      console.error('[CONTACT] Email error:', e);
+    }
 
     // 3. Generate WhatsApp link
     const waMessage = buildContactWhatsAppMessage({ name, email, phone, subject, message });

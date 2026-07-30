@@ -33,9 +33,11 @@ export async function POST(req: NextRequest) {
     }
 
     // 2. Send email to company + confirmation to customer
-    sendQuoteEmail({ name, company: company || '', phone, email, city, requirement }).catch((e) =>
-      console.error('[QUOTE] Email error:', e)
-    );
+    try {
+      await sendQuoteEmail({ name, company: company || '', phone, email, city, requirement });
+    } catch (e) {
+      console.error('[QUOTE] Email error:', e);
+    }
 
     // 3. Generate WhatsApp link
     const waMessage = buildQuoteWhatsAppMessage({ name, company, phone, email, city, requirement });
