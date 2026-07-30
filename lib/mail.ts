@@ -1,8 +1,46 @@
+import nodemailer from 'nodemailer';
+
 const RESEND_API_KEY = process.env.RESEND_API_KEY || '';
 const COMPANY_EMAIL = process.env.COMPANY_EMAIL || 'srsengineers5262@gmail.com';
 const SENDER_EMAIL = process.env.SENDER_EMAIL || 'onboarding@resend.dev';
 
+// SMTP Configuration for bypassing Resend/Domain verification
+const SMTP_HOST = process.env.SMTP_HOST || '';
+const SMTP_PORT = parseInt(process.env.SMTP_PORT || '587');
+const SMTP_SECURE = process.env.SMTP_SECURE === 'true'; // true for port 465, false for 587
+const SMTP_USER = process.env.SMTP_USER || '';
+const SMTP_PASS = process.env.SMTP_PASS || '';
+
 async function sendViaResend(to: string, subject: string, html: string): Promise<boolean> {
+  // 1. Direct SMTP Delivery (If configured)
+  if (SMTP_HOST && SMTP_USER && SMTP_PASS) {
+    try {
+      const transporter = nodemailer.createTransport({
+        host: SMTP_HOST,
+        port: SMTP_PORT,
+        secure: SMTP_SECURE,
+        auth: {
+          user: SMTP_USER,
+          pass: SMTP_PASS,
+        },
+      });
+
+      const info = await transporter.sendMail({
+        from: `SRS Engineers Website <${SMTP_USER}>`,
+        to,
+        subject,
+        html,
+      });
+
+      console.log('[SMTP] Email sent successfully, MessageID:', info.messageId);
+      return true;
+    } catch (error) {
+      console.error('[SMTP] Failed to send email:', error);
+      return false;
+    }
+  }
+
+  // 2. Resend Delivery Fallback
   if (!RESEND_API_KEY || RESEND_API_KEY.startsWith('re_mock_')) {
     // Mock Mode
     console.log('\n================ MOCK RESEND EMAIL SENT (DEVELOPMENT) ================');
