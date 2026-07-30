@@ -17,15 +17,19 @@ export async function POST(req: NextRequest) {
 
     const { name, company, phone, email, city, requirement } = parsed.data;
 
-    // 1. Save to database
     const id = crypto.randomUUID();
-    const { error } = await supabaseAdmin
-      .from('quote_requests')
-      .insert({ id, name, company: company || null, phone, email, city, requirement });
 
-    if (error) {
-      console.error('[QUOTE] DB insert error:', error);
-      return errorResponse('Failed to save quote request', 500);
+    // 1. Save to database (non-blocking fallback)
+    try {
+      const { error } = await supabaseAdmin
+        .from('quote_requests')
+        .insert({ id, name, company: company || null, phone, email, city, requirement });
+
+      if (error) {
+        console.error('[QUOTE] DB insert error:', error);
+      }
+    } catch (dbError) {
+      console.error('[QUOTE] DB connection/query failed:', dbError);
     }
 
     // 2. Send email to company + confirmation to customer

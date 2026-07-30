@@ -41,6 +41,8 @@ export default function ContactPage() {
             if (Array.isArray(errs) && errs.length > 0) fieldErrors[field] = errs[0];
           });
           setErrors(fieldErrors);
+        } else {
+          setErrors({ general: data.message || 'Failed to send message. Please try again.' });
         }
         setStatus('idle');
         return;
@@ -235,6 +237,7 @@ export default function ContactPage() {
                       placeholder="Tell us about your project..."
                     />
                   </div>
+                  {errors.general && <p className="text-sm text-red-400 mt-2">{errors.general}</p>}
                   <button
                     type="submit"
                     disabled={status === 'loading'}

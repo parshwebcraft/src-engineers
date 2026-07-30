@@ -17,15 +17,19 @@ export async function POST(req: NextRequest) {
 
     const { name, email, phone, subject, message } = parsed.data;
 
-    // 1. Save to database
     const id = crypto.randomUUID();
-    const { error } = await supabaseAdmin
-      .from('contact_messages')
-      .insert({ id, name, email, phone, subject: subject || null, message });
 
-    if (error) {
-      console.error('[CONTACT] DB insert error:', error);
-      return errorResponse('Failed to save message', 500);
+    // 1. Save to database (non-blocking fallback)
+    try {
+      const { error } = await supabaseAdmin
+        .from('contact_messages')
+        .insert({ id, name, email, phone, subject: subject || null, message });
+
+      if (error) {
+        console.error('[CONTACT] DB insert error:', error);
+      }
+    } catch (dbError) {
+      console.error('[CONTACT] DB connection/query failed:', dbError);
     }
 
     // 2. Send email notification

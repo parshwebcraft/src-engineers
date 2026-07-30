@@ -55,6 +55,8 @@ export default function QuoteModal({ open, onClose }: QuoteModalProps) {
             if (Array.isArray(errs) && errs.length > 0) fieldErrors[field] = errs[0];
           });
           setErrors(fieldErrors);
+        } else {
+          setErrors({ general: data.message || 'Failed to submit quote. Please try again.' });
         }
         setStatus('idle');
         return;
