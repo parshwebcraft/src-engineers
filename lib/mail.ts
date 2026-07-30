@@ -11,7 +11,7 @@ const SMTP_SECURE = process.env.SMTP_SECURE === 'true'; // true for port 465, fa
 const SMTP_USER = process.env.SMTP_USER || '';
 const SMTP_PASS = process.env.SMTP_PASS || '';
 
-async function sendViaResend(to: string, subject: string, html: string): Promise<boolean> {
+async function sendViaResend(to: string, subject: string, html: string, replyTo?: string): Promise<boolean> {
   // 1. Direct SMTP Delivery (If configured)
   if (SMTP_HOST && SMTP_USER && SMTP_PASS) {
     try {
@@ -30,6 +30,7 @@ async function sendViaResend(to: string, subject: string, html: string): Promise
         to,
         subject,
         html,
+        replyTo: replyTo || SMTP_USER,
       });
 
       console.log('[SMTP] Email sent successfully, MessageID:', info.messageId);
@@ -62,6 +63,7 @@ async function sendViaResend(to: string, subject: string, html: string): Promise
         to: [to],
         subject,
         html,
+        reply_to: replyTo || SENDER_EMAIL,
       }),
     });
 
@@ -112,8 +114,8 @@ export async function sendQuoteEmail(data: {
     </div>
   `;
 
-  // Send to company
-  const companySent = await sendViaResend(COMPANY_EMAIL, `New Quote Request from ${data.name}`, html);
+  // Send to company (replyTo = customer's email)
+  const companySent = await sendViaResend(COMPANY_EMAIL, `New Quote Request from ${data.name}`, html, data.email);
 
   // Send confirmation to user
   const confirmationHtml = `
@@ -141,7 +143,7 @@ export async function sendQuoteEmail(data: {
     console.log('===============================================================\n');
   } else {
     // Attempt confirmation (only works if verified domain or sending to verified email in Resend sandbox)
-    await sendViaResend(data.email, 'Thank you for your enquiry - SRS Engineers', confirmationHtml);
+    await sendViaResend(data.email, 'Thank you for your enquiry - SRS Engineers', confirmationHtml, COMPANY_EMAIL);
   }
 
   return companySent;
@@ -177,7 +179,8 @@ export async function sendContactEmail(data: {
     </div>
   `;
 
-  const contactSent = await sendViaResend(COMPANY_EMAIL, `New Contact Message from ${data.name}: ${data.subject}`, html);
+  // Send contact notification to company (replyTo = customer's email)
+  const contactSent = await sendViaResend(COMPANY_EMAIL, `New Contact Message from ${data.name}: ${data.subject}`, html, data.email);
 
   if (!RESEND_API_KEY || RESEND_API_KEY.startsWith('re_mock_')) {
     console.log('\n================ MOCK EMAIL SENT (DEVELOPMENT) ================');
