@@ -57,7 +57,7 @@ export default function AboutPage() {
                 on-time delivery has earned us the trust of leading government and private organizations.
               </p>
               <div className="flex flex-wrap gap-3 mb-8">
-                {['ISO 9001:2015', 'CPWD Class I', 'MSME Registered', 'Pan India Operations'].map((tag) => (
+                {['ISO 9001:2015', 'MSME Registered', 'Pan India Operations'].map((tag) => (
                   <span key={tag} className="px-4 py-2 rounded-full border border-gold/30 text-sm text-gold bg-gold/5">
                     {tag}
                   </span>
@@ -79,7 +79,7 @@ export default function AboutPage() {
                 className="rounded-2xl overflow-hidden h-[400px] bg-cover bg-center border border-gold/20"
                 style={{
                   backgroundImage:
-                    "url('https://images.pexels.com/photos/2388295/pexels-photo-2388295.jpeg?auto=compress&cs=tinysrgb&w=1200')",
+                    "url('https://images.pexels.com/photos/256381/pexels-photo-256381.jpeg?auto=compress&cs=tinysrgb&w=1200')",
                 }}
               />
               <div className="absolute -bottom-6 -left-6 glass-card rounded-2xl p-6 max-w-[200px]">
